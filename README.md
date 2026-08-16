@@ -14,6 +14,8 @@ npm install
 npm run dev
 ```
 
+`http://localhost:3100` で起動します（ポート3000は他アプリで使用中のため固定変更済み）。
+
 ## ビルド
 
 ```bash
