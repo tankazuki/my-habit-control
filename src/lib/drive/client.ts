@@ -31,9 +31,11 @@ export async function driveFetch(
   }
 
   if (!response.ok) {
+    const body = await response.text().catch(() => undefined);
     throw new DriveApiError(
       `Drive API error: ${response.status} ${response.statusText}`,
-      response.status
+      response.status,
+      { body }
     );
   }
 

@@ -33,6 +33,12 @@ interface AuthContextValue {
    * 失敗時は ReauthRequiredError を、未ログイン時は NotAuthenticatedError を投げる。
    */
   getAccessToken: TokenProvider;
+  /**
+   * Drive層など外部からの401応答等、GIS経由のサイレント更新を介さずに
+   * 認証切れが判明した場合に呼び、状態を reauth_required に遷移させる。
+   * signed_in 以外の状態からの呼び出しは無視される（reducer側で防御済み）。
+   */
+  notifyReauthRequired: () => void;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -185,9 +191,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     dispatchAuth({ type: "SIGNED_OUT" });
   }, [dispatchAuth]);
 
+  const notifyReauthRequired = useCallback(() => {
+    dispatchAuth({ type: "REAUTH_REQUIRED" });
+  }, [dispatchAuth]);
+
   const value = useMemo<AuthContextValue>(
-    () => ({ state, signIn, signOut, getAccessToken }),
-    [state, signIn, signOut, getAccessToken]
+    () => ({ state, signIn, signOut, getAccessToken, notifyReauthRequired }),
+    [state, signIn, signOut, getAccessToken, notifyReauthRequired]
   );
 
   return (
