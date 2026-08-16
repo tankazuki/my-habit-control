@@ -23,6 +23,11 @@
   --color-chart-3: var(--chart-3);
   --color-chart-2: var(--chart-2);
   --color-chart-1: var(--chart-1);
+  --color-category-exercise: var(--category-exercise);
+  --color-category-study: var(--category-study);
+  --color-category-side-business: var(--category-side-business);
+  --color-category-life-rhythm: var(--category-life-rhythm);
+  --color-category-nutrition: var(--category-nutrition);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -72,6 +77,11 @@
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
+  --category-exercise: oklch(0.68 0.19 41);
+  --category-study: oklch(0.6 0.19 264);
+  --category-side-business: oklch(0.62 0.19 310);
+  --category-life-rhythm: oklch(0.7 0.14 195);
+  --category-nutrition: oklch(0.72 0.17 142);
   --radius: 0.625rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
@@ -107,6 +117,11 @@
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
+  --category-exercise: oklch(0.68 0.19 41);
+  --category-study: oklch(0.6 0.19 264);
+  --category-side-business: oklch(0.62 0.19 310);
+  --category-life-rhythm: oklch(0.7 0.14 195);
+  --category-nutrition: oklch(0.72 0.17 142);
   --sidebar: oklch(0.205 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.488 0.243 264.376);
