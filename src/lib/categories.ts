@@ -135,3 +135,22 @@ export const CATEGORY_MAP: Readonly<Record<CategoryId, CategoryDefinition>> =
 export function getCategory(id: CategoryId): CategoryDefinition {
   return CATEGORY_MAP[id];
 }
+
+/** PFC（たんぱく質/脂質/炭水化物）1項目分の配色定義。 */
+export interface PfcColorDefinition {
+  /** CSS変数名（globals.css で定義） */
+  cssVar: string;
+  /** style属性等でそのまま使える色値。Rechartsのfill/strokeにも利用可 */
+  value: string;
+}
+
+/**
+ * PFCグラフ（ドーナツ・積み上げ棒）専用の配色。
+ * 「食事・栄養」カテゴリ（--category-nutrition）の色相に近い3色をP/F/C用に割り当てる。
+ * 汎用の --chart-1〜5（無彩色）は他画面にも波及するため使わず、ここで一元管理する。
+ */
+export const PFC_COLORS: Readonly<Record<"protein" | "fat" | "carb", PfcColorDefinition>> = {
+  protein: { cssVar: "--pfc-protein", value: "var(--pfc-protein)" },
+  fat: { cssVar: "--pfc-fat", value: "var(--pfc-fat)" },
+  carb: { cssVar: "--pfc-carb", value: "var(--pfc-carb)" },
+};
